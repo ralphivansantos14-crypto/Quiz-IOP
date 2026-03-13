@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Industrial/Organizational Psychology Quiz 💙</title>
+<style>
+  :root { --theme-color: #5dade2; } /* 🩵 theme */
+  body { font-family: Arial, sans-serif; margin: 20px; background-color: #eaf4fc; display: flex; flex-direction: column; align-items: center; }
+  h1 { color: var(--theme-color); text-align: center; }
+  .question-container { width: 100%; max-width: 800px; border: 2px solid var(--theme-color); border-radius: 12px; padding: 20px; background-color: #fff; margin-bottom: 20px; }
+  .options button { display: block; width: 100%; text-align: left; margin: 8px 0; padding: 10px; font-size: 16px; border-radius: 8px; border: 2px solid var(--theme-color); background-color: #f0f8ff; cursor: pointer; transition: 0.2s; }
+  .options button:hover { background-color: var(--theme-color); color: #fff; }
+  .message { font-size: 16px; margin-top: 8px; font-style: italic; color: #555; }
+  #nextBtn { padding: 12px 24px; font-size: 18px; border: none; border-radius: 12px; cursor: pointer; margin-top: 15px; background-color: var(--theme-color); color: #fff; }
+  #nextBtn:hover { background-color: #3b8edb; }
+  #score { font-size: 22px; font-weight: bold; margin-top: 20px; text-align: center; color: var(--theme-color); }
+</style>
+</head>
+<body>
+
+<h1>Industrial/Organizational Psychology Quiz 💙</h1>
+<div class="question-container" id="quiz"></div>
+<button id="nextBtn" style="display:none;">Next Question</button>
+<div id="score"></div>
+
+<script>
+// FULL 50 QUESTIONS EXACTLY AS PROVIDED
+const questions = [
+{q:"1) The process of identifying how a job is performed, the conditions under which it is performed, and the personal requirements it takes to perform the job.", options:["Job Description","Job Analysis","Job Dissemination","Performance Assessment"], answer:"B"},
+{q:"2) A written summary of the tasks performed in a job, the conditions under which the job is performed, and the requirements needed to perform the job.", options:["Job Description","Job Analysis","Job Dissemination","Performance Assessment"], answer:"A"},
+{q:"3) A body of information needed", options:["Knowledge","Skills","Ability","Other Characteristics"], answer:"A"},
+{q:"4) The third stage of the team process, in which teams establish roles and determine policies and procedures.", options:["Forming","Norming","Storming","Adjourning"], answer:"B"},
+{q:"5) The idea that organizations tend to promote good employees until they reach the level at which they are not competent.", options:["Peter Principle","Galatea Effect","Hawthorne Principle","Hawthorne Effect"], answer:"A"},
+{q:"6) A method of performance appraisal involving the placement of benchmark behaviors next to each point on a graphic rating scale.", options:["Behavioral Observation Scales","360-Degree Feedback","Critical Incidents","Behaviorally-Anchored Rating Scales"], answer:"D"},
+{q:"7) The process of attracting interested applicants for vacant job positions in a company.", options:["Recruitment","Selection","Processing","Interviewing"], answer:"A"},
+{q:"8) Sources such as supervisors and incumbents who are knowledgeable about a job.", options:["Job Master","Referral","Subject Matter Experts","Type X Leaders"], answer:"C"},
+{q:"9) The process of confirming the accuracy of résumé and job application information.", options:["Referral Service","Referent Power","Recruitment","Reference Check"], answer:"D"},
+{q:"10) When employees choose to fill vacant positions with people who are already working in the company, this is called what type of recruitment?", options:["External Recruitment","Internal Recruitment","Selective Recruitment","Employee Referral"], answer:"B"},
+{q:"11) Applies knowledge of human capabilities, systems, and requirements to the design of work devices in order to make these devices 'user-friendly.'", options:["Industrial-Organizational Psychology","Human Resource Management","Ergonomics","Time and Motion Studies"], answer:"C"},
+{q:"12) The process of having certain organizational functions performed by an outside vendor rather than an employee in the organization.", options:["Organizational Socialization","Outsourcing","External Recruitment","External Hiring"], answer:"B"},
+{q:"13) An employee trying to convey his work-related concern with his supervisor is an example of ______ communication.", options:["Upward","Downward","Sideways","360 Degree"], answer:"A"},
+{q:"14) A type of rating error in which a rater consistently gives all employees high ratings, regardless of their actual levels of performance.", options:["Halo Effect","The Psychological Effect","Hawthorne Effect","Leniency Error"], answer:"D"},
+{q:"15) The psychological state of being overwhelmed with stress.", options:["Burnout","Type A Personality","Type B Personality","Red Herring"], answer:"A"},
+{q:"16) The following are reasons for evaluating employee performance except:", options:["Providing Employee Training and Feedback","Determining Salary Increases","Making Termination Decisions","When Managers look for unnecessary and complicated procedures and attempt to streamline or outright remove them"], answer:"D"},
+{q:"17) When managers look for unnecessary and complicated procedures and attempt to streamline or outright remove them, they are most likely conducting a:", options:["Sacred Cow Hunt","Time and Motion Study","Hawthorne Study","Field Study"], answer:"A"},
+{q:"18) Leaders who are focused on this need are the most effective leaders.", options:["Need for Achievement","Need for Power","Need for Affiliation","Need for Recognition"], answer:"B"},
+{q:"19) An applicant fears that one of the other applicants with much better qualifications will be interviewed before him to be directly compared to that applicant. This applicant is aware of the ________.", options:["Halo Effect","Contrast Effect","Paper Cow Effect","Golem Effect"], answer:"B"},
+{q:"20) Alderfer's ERG Theory looks about three levels of satisfaction:", options:["Excitement, Reparation, Games","Examples, Retardation, Growth","External, Relational, Global","Existence, Relatedness, Growth"], answer:"D"},
+{q:"21) A test made by Fiedler as a way to determine leader effectiveness given the situation.", options:["Contingency Model Scale","Theory X Measurement Scale","Least Preferred Coworker Scale","Job Elements Inventory"], answer:"C"},
+{q:"22) An employee, when sitting through a meeting, only remembers the main points being talked about and not the specifics. This employee can be said to have this kind of listening style.", options:["Leisure Listening","Stylistic Listening","Inclusive Listening","Technical Listening"], answer:"C"},
+{q:"23) As a response to communication overload, Laura orders the information she needs to process with most important to least important and then deals with them accordingly. This style of dealing with communication overload is called:", options:["Escape","Use of a Gatekeeper","Use of multiple channels","Queueing"], answer:"D"},
+{q:"24) When a group, after having multiple disagreements and weaknesses, start understanding each other's strengths and take on individual roles, they are in this stage in the group process:", options:["Forming","Storming","Norming","Performing"], answer:"C"},
+{q:"25) In making employment decisions, ______ information tend to have more weight than ______ information.", options:["Positive, Negative","Negative, Positive","Neutral, Negative","Neutral, Positive"], answer:"B"},
+{q:"26) The overall image that a supervisor has of an employee.", options:["Exemplar","Archetype","Prototype","Cognitive Bias"], answer:"C"},
+{q:"27) A method of performance appraisal wherein a supervisor ranks employees based on a normal distribution curve.", options:["Graphic Rating Scale Method","Rank-Order Method","Forced Distribution Method","Paired Comparison Method"], answer:"C"},
+{q:"28) The power that exists when followers can identify with a leader and a leader has referent power.", options:["Reward Power","Referent Power","Legitimate Power","Leadership Position Power"], answer:"B"},
+{q:"29) The field of psychology involving the study and practice in such areas as analyzing jobs, recruiting applicants, selecting employees, determining salary levels, training employees, and evaluating employee performance.", options:["Industrial Psychology","Personnel Psychology","Organizational Psychology","Ergonomics"], answer:"B"},
+{q:"30) The field of psychology concerned with the issues of leadership, job satisfaction, employee motivation, organizational communication, conflict management, organizational change, and group processes within an organization.", options:["Industrial Psychology","Organizational Psychology","Ergonomics","Personnel Psychology"], answer:"B"},
+{q:"31) Another name given to 'head hunters' or employment firms who focus on higher-paying jobs and are more expensive than the average employment agency.", options:["Subject Matter Experts","Master Selection Firm","Executive Search Firms","Public Employment Agencies"], answer:"C"},
+{q:"32) A letter expressing an opinion regarding an applicant's previous performance, work habits, character, or potential for future success.", options:["Letter of Recruitment Inventory","Letter of Reference","Letter of Recommendation","Letter of Achievement"], answer:"C"},
+{q:"33) If an organization hires an applicant without checking his references and background and he later commits a crime while in the employ of the organization, that organization can be liable for:", options:["Rushed Hiring","Irresponsible Hiring","Negligent Hiring","Incompetent Hiring"], answer:"C"},
+{q:"34) Which of the following statements is not true about recommendation letters?", options:["People who write recommendation letters usually don't know the applicant well.","There is low reliability or consistency between letters.","Letters of recommendation are better than letters of recommendation that contain specific examples.","Letters of recommendation are effective ways of showing past performance to predict future performance."], answer:"A"},
+{q:"35) When a bartender is given a written test asking him/her how to make a specific cocktail, the test given is most probably a:", options:["Integrity Test","Job Knowledge Test","Skill Test","Performance Scale"], answer:"B"},
+{q:"36) Given to applicants of jobs like firefighters, policemen, or lifeguards where the test intends to measure the individual's physical stamina and physical health in general.", options:["Physical Health Test","Medical Exam","Physical Ability Test","Physical Strength Test"], answer:"C"},
+{q:"37) A place of assessment where multiple assessors actually observe applicants perform simulated job tasks.", options:["Test Battery Setting","Work Sample Company","Assessment Centers","Group Assessment"], answer:"C"},
+{q:"38) A type of selection technique wherein applicants are given examples of paperwork that they will deal with, and are asked to do these paperwork as if he is an employee of the organization.", options:["Simulation","Paperwork Aptitude Test","In-Basket Technique","Job Knowledge"], answer:"C"},
+{q:"39) One approach in conducting biodata research wherein we look for a client's previous work locations in their personnel files.", options:["File Approach","Research Approach","Questionnaire Approach","69 Approach"], answer:"A"},
+{q:"40) The 'buzzword' usually associated with using multiple sources to appraise employee performance, from their supervisor to coworkers to subordinates is called:", options:["180-degree feedback","360-degree feedback","Peer Appraisal","Collective Appraisal"], answer:"B"},
+{q:"41) Currently the most commonly-used performance appraisal method.", options:["Peer Appraisal","Self-Appraisal","Supervisor Appraisal","Collective Appraisal"], answer:"C"},
+{q:"42) These are performance appraisers who are actually customers in hiding – they are enlisted by the company to periodically evaluate the service that they receive.", options:["Hidden Appraisers","Secret Shoppers","Agenda Shoppers","Paid Appraisers"], answer:"B"},
+{q:"43) The effort an employee makes to get along with the organization, and perform tasks that are needed but are not necessarily an official part of the employee's job description.", options:["Task-focused Performance","Goal-focused Performance","Contextual Performance","External Performance"], answer:"C"},
+{q:"44) Another name for a type of performance appraisal wherein employees' ratings are forcibly placed on a normal distribution curve.", options:["Rank and Yank","Rank Order Appraisal","Distribution Rating","Normalized Appraisal"], answer:"A"},
+{q:"45) The final step in the needs analysis process wherein you determine which areas employees need training and in which areas employees need training.", options:["Task Analysis","Person Analysis","Organizational Analysis","Research Analysis"], answer:"B"},
+{q:"46) He theorized that employees high in self-esteem are more motivated and will perform better than employees low in self-esteem.", options:["Martin Seligman","Hugo Consitz","V.H. Vroom","A.K. Korman"], answer:"D"},
+{q:"47) In Hugo Consitz Theory, this is how a person feels about himself on the basis of the expectations of others.", options:["Chronic Self-Esteem","Situational Self-Esteem","Socially-Influenced Self-Esteem","Prestige"], answer:"C"},
+{q:"48) An individual who is told by his boss that he isn't expecting much from him performs poorly on his presentation. This is attributed to the:", options:["Golem Effect","Halo Effect","Forked-Tail Effect","Horns Effect"], answer:"A"},
+{q:"49) Employees who have a high need for ______ are motivated by jobs that are challenging and over which they have some control.", options:["Power","Achievement","Affiliation","Esteem"], answer:"B"},
+{q:"50) According to this theory, employees prefer jobs that are meaningful and provide them with personally responsible for the outcome of the opportunity to work.", options:["Job Enrichment Theory","Job Characteristics Theory","Job Satisfaction Theory","Consistency Theory"], answer:"B"}
+];
+
+// SHUFFLE QUESTIONS
+let shuffledQuestions = questions.sort(()=>Math.random()-0.5);
+
+let currentIndex = 0;
+let score = 0;
+
+const quizContainer = document.getElementById('quiz');
+const nextBtn = document.getElementById('nextBtn');
+const scoreDiv = document.getElementById('score');
+
+function showQuestion(){
+  quizContainer.innerHTML = '';
+  if(currentIndex >= shuffledQuestions.length){
+    // Quiz finished
+    nextBtn.style.display='none';
+    if(score===shuffledQuestions.length){
+      scoreDiv.innerHTML=`You scored ${score} out of ${shuffledQuestions.length}! 🎉 I'M ALWAYS PROUD OF YOUU 💖`;
+    } else {
+      scoreDiv.innerHTML=`You scored ${score} out of ${shuffledQuestions.length}! 💙 Keep going, baby girl!`;
+    }
+    return;
+  }
+  const q = shuffledQuestions[currentIndex];
+  const qDiv = document.createElement('div');
+  qDiv.innerHTML = `<p><strong>${q.q}</strong></p><div class="options"></div><div class="message" id="msg"></div>`;
+  const optionsDiv = qDiv.querySelector('.options');
+  q.options.forEach((opt,i)=>{
+    const letter = String.fromCharCode(65+i);
+    const btn = document.createElement('button');
+    btn.innerText = `${letter}. ${opt}`;
+    btn.onclick = ()=>{
+      if(btn.disabled) return;
+      const msgDiv = document.getElementById('msg');
+      if(letter===q.answer){
+        btn.innerText = `🩵 ${btn.innerText}`;
+        msgDiv.innerText="GALING NAMAN NG BABY GIRL KOOO MWAAAA 💙";
+        score++;
+      } else {
+        btn.style.backgroundColor='#e74c3c';
+        msgDiv.innerText="YOU DID WELL, BAWII KA SA SUSUNOD HIHI MWAAA 😘";
+        const correctBtn = Array.from(optionsDiv.children).find(b=>b.innerText.startsWith(q.answer));
+        if(correctBtn) correctBtn.innerText = `🩵 ${correctBtn.innerText}`;
+      }
+      Array.from(optionsDiv.children).forEach(b=>b.disabled=true);
+      nextBtn.style.display='inline-block';
+    };
+    optionsDiv.appendChild(btn);
+  });
+  quizContainer.appendChild(qDiv);
+  nextBtn.style.display='none';
+}
+
+nextBtn.onclick = ()=>{
+  currentIndex++;
+  showQuestion();
+};
+
+// Start quiz
+showQuestion();
+</script>
+
+</body>
+</html>
